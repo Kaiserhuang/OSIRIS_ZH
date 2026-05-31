@@ -17,68 +17,68 @@ interface LayerPanelProps {
 
 const LAYER_GROUPS = [
   {
-    label: 'OSIRIS SDK',
+    label: 'OSIRIS 开发工具包',
     icon: Network,
     color: '#1565C0',
     layers: [
-      { key: 'sdk_stream', label: 'Intelligence Stream', icon: Network, color: '#1565C0', dataKey: 'sdk_entities' },
+      { key: 'sdk_stream', label: '情报数据流', icon: Network, color: '#1565C0', dataKey: 'sdk_entities' },
     ],
   },
   {
-    label: 'AVIATION',
+    label: '航空',
     icon: Plane,
     color: '#00E5FF',
     layers: [
-      { key: 'flights', label: 'Commercial', icon: Plane, color: '#00E5FF', dataKey: 'commercial_flights' },
-      { key: 'private', label: 'Private', icon: Plane, color: '#00E676', dataKey: 'private_flights' },
-      { key: 'jets', label: 'Private Jets', icon: Plane, color: '#FF69B4', dataKey: 'private_jets' },
-      { key: 'military', label: 'Military', icon: Shield, color: '#FF3D3D', dataKey: 'military_flights' },
+      { key: 'flights', label: '商用航班', icon: Plane, color: '#00E5FF', dataKey: 'commercial_flights' },
+      { key: 'private', label: '私人飞机', icon: Plane, color: '#00E676', dataKey: 'private_flights' },
+      { key: 'jets', label: '私人喷气机', icon: Plane, color: '#FF69B4', dataKey: 'private_jets' },
+      { key: 'military', label: '军用飞机', icon: Shield, color: '#FF3D3D', dataKey: 'military_flights' },
     ],
   },
   {
-    label: 'MARITIME & SPACE',
+    label: '海事与太空',
     icon: Ship,
     color: '#00BCD4',
     layers: [
-      { key: 'maritime', label: 'Maritime / Naval', icon: Ship, color: '#00BCD4', dataKey: 'maritime_ships,maritime_ports,maritime_chokepoints' },
-      { key: 'satellites', label: 'Satellites', icon: Satellite, color: '#D4AF37', dataKey: 'satellites' },
+      { key: 'maritime', label: '海事/舰船', icon: Ship, color: '#00BCD4', dataKey: 'maritime_ships,maritime_ports,maritime_chokepoints' },
+      { key: 'satellites', label: '卫星', icon: Satellite, color: '#D4AF37', dataKey: 'satellites' },
     ],
   },
   {
-    label: 'SURVEILLANCE',
+    label: '监控',
     icon: Camera,
     color: '#39FF14',
     layers: [
-      { key: 'cctv', label: 'CCTV Cameras', icon: Camera, color: '#39FF14', dataKey: 'cameras' },
-      { key: 'live_news', label: 'Live News Feeds', icon: Tv, color: '#FF4081', dataKey: 'live_feeds' },
+      { key: 'cctv', label: 'CCTV 摄像头', icon: Camera, color: '#39FF14', dataKey: 'cameras' },
+      { key: 'live_news', label: '实时新闻源', icon: Tv, color: '#FF4081', dataKey: 'live_feeds' },
     ],
   },
   {
-    label: 'NATURAL HAZARDS',
+    label: '自然灾害',
     icon: Activity,
     color: '#FF9500',
     layers: [
-      { key: 'earthquakes', label: 'Earthquakes (24h)', icon: Activity, color: '#FF9500', dataKey: 'earthquakes' },
-      { key: 'fires', label: 'Active Fires', icon: Flame, color: '#FF6B00', dataKey: 'fires' },
-      { key: 'weather', label: 'Severe Weather', icon: CloudLightning, color: '#E040FB', dataKey: 'weather_events' },
+      { key: 'earthquakes', label: '地震（24小时）', icon: Activity, color: '#FF9500', dataKey: 'earthquakes' },
+      { key: 'fires', label: '活跃火灾', icon: Flame, color: '#FF6B00', dataKey: 'fires' },
+      { key: 'weather', label: '恶劣天气', icon: CloudLightning, color: '#E040FB', dataKey: 'weather_events' },
     ],
   },
   {
-    label: 'THREATS & INFRA',
+    label: '威胁与基础设施',
     icon: AlertTriangle,
     color: '#FF3D3D',
     layers: [
-      { key: 'infrastructure', label: 'Nuclear Facilities', icon: Radiation, color: '#76FF03', dataKey: 'infrastructure' },
-      { key: 'global_incidents', label: 'Global Incidents', icon: AlertTriangle, color: '#FF3D3D', dataKey: 'gdelt' },
-      { key: 'gps_jamming', label: 'GPS Jamming', icon: Radio, color: '#FF4444', dataKey: 'gps_jamming' },
+      { key: 'infrastructure', label: '核设施', icon: Radiation, color: '#76FF03', dataKey: 'infrastructure' },
+      { key: 'global_incidents', label: '全球事件', icon: AlertTriangle, color: '#FF3D3D', dataKey: 'gdelt' },
+      { key: 'gps_jamming', label: 'GPS 干扰', icon: Radio, color: '#FF4444', dataKey: 'gps_jamming' },
     ],
   },
   {
-    label: 'DISPLAY',
+    label: '显示',
     icon: Sun,
     color: '#448AFF',
     layers: [
-      { key: 'day_night', label: 'Day / Night Cycle', icon: Sun, color: '#448AFF', dataKey: '' },
+      { key: 'day_night', label: '昼夜交替', icon: Sun, color: '#448AFF', dataKey: '' },
     ],
   },
 ];
@@ -131,13 +131,13 @@ function LayerPanel({ data, activeLayers, setActiveLayers }: LayerPanelProps) {
             <Eye className="w-3.5 h-3.5 stroke-[1.5] text-[var(--gold-primary)]" />
             <div className="absolute -top-0.5 -right-0.5 w-2 h-2 rounded-full bg-[var(--alert-green)] animate-osiris-pulse" />
           </div>
-          <span className="hud-text text-[12px] text-[var(--text-primary)] tracking-widest">DATA LAYERS</span>
+          <span className="hud-text text-[12px] text-[var(--text-primary)] tracking-widest">数据图层</span>
         </div>
         <div className="flex items-center gap-1.5">
           <span className={`gotham-tag ${activeCount > 10 ? 'gotham-tag--critical' : activeCount > 5 ? 'gotham-tag--high' : 'gotham-tag--low'}`} style={{ fontSize: '8px', padding: '1px 6px' }}>
             {activeCount}/{ALL_LAYERS.length}
           </span>
-          <span className="gotham-tag gotham-tag--info" style={{ fontSize: '7px', padding: '1px 5px' }}>{totalEntities.toLocaleString()} ENT</span>
+          <span className="gotham-tag gotham-tag--info" style={{ fontSize: '7px', padding: '1px 5px' }}>{totalEntities.toLocaleString()} 实体</span>
         </div>
       </div>
 
@@ -172,7 +172,7 @@ function LayerPanel({ data, activeLayers, setActiveLayers }: LayerPanelProps) {
                 <button
                   onClick={() => toggleAllInGroup(group)}
                   className="p-1 rounded hover:bg-white/[0.05] transition-colors"
-                  title={allActive ? 'Disable all' : 'Enable all'}
+                  title={allActive ? '全部禁用' : '全部启用'}
                 >
                   {allActive ? (
                     <ToggleRight className="w-3.5 h-3.5 stroke-[1.5]" style={{ color: group.color }} />
